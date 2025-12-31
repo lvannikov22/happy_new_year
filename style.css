@@ -1,0 +1,102 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.header {
+  text-align: center;
+  padding: 12px 0;
+  color: #fff;
+  font-size: 1.8rem;
+  text-shadow: 0 0 6px #ff00ff, 0 0 12px #ff00ff;
+  position: relative;
+  z-index: 10;
+}
+
+.slideshow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 60px);
+}
+
+#slide {
+  width: 90%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+  opacity: 1;
+  transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+}
+
+/* === СНЕЖИНКИ === */
+.snowflake {
+  position: absolute;
+  color: #fff;
+  font-size: 1rem;
+  top: -20px;
+  user-select: none;
+  opacity: 0.7;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 480px) {
+  .header {
+    font-size: 1.5rem;
+    padding: 8px 0;
+  }
+
+  #slide {
+    border-radius: 8px;
+    max-width: 95%;
+  }
+}
+/* === ГИФКА МИСТЕР ИНКРЕДИБЛ === */
+.gif-container {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  text-align: center;
+}
+
+.mr-incredible-gif {
+  width: 120px; /* можно уменьшить/увеличить */
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 480px) {
+  .gif-container {
+    bottom: 5px;
+  }
+
+  .mr-incredible-gif {
+    width: 90px;
+  }
+}
